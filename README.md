@@ -2,7 +2,7 @@
 
 A full-stack personal finance web application for tracking income and expenses, managing budgets, and visualising spending through charts.
 
-Built with **Spring Boot 3.5**, **React 18 + TypeScript**, **PostgreSQL 16**, and **Docker Compose**.
+Built with **Spring Boot 3.5**, **React 19 + TypeScript**, **PostgreSQL 16**, and **Docker Compose**.
 
 ---
 
@@ -25,7 +25,7 @@ Built with **Spring Boot 3.5**, **React 18 + TypeScript**, **PostgreSQL 16**, an
 |-----------|-----------------------------------------|
 | Backend   | Java 21, Spring Boot 3.5, Spring Security, Spring Data JPA |
 | Database  | PostgreSQL 16, Flyway migrations        |
-| Frontend  | React 18, TypeScript, Vite, Recharts, Tailwind CSS |
+| Frontend  | React 19, TypeScript, Vite 7, Recharts, Tailwind CSS |
 | Auth      | JWT (jjwt 0.12)                         |
 | DevOps    | Docker, Docker Compose, GitHub Actions  |
 
@@ -200,13 +200,17 @@ Add `restart: unless-stopped` to each service in `docker-compose.yml` to auto-re
 
 GitHub Actions runs on every push and pull request to `main`:
 
-1. Spins up a PostgreSQL service container
-2. Runs all backend unit tests with Maven
-3. Builds the backend JAR
-4. Builds the backend Docker image
-5. Type-checks the frontend with TypeScript
-6. Builds the frontend with Vite
-7. Builds the frontend Docker image
+1. Runs the backend tests with Maven: unit tests, plus integration tests that start PostgreSQL 16 with Testcontainers and exercise registration and login, JWT checks, categories, transactions, budgets, CSV export and per-user data isolation
+2. Builds the backend JAR and Docker image
+3. Runs the frontend unit tests (Vitest)
+4. Type-checks and builds the frontend with Vite, then builds its Docker image
+
+Run the same locally (Docker must be running for the backend tests):
+
+```bash
+cd backend && ./mvnw test
+cd frontend && npm ci && npm test
+```
 
 ---
 

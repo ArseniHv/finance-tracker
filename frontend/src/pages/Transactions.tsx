@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Transaction, Category } from '../types';
 import api from '../api/axios';
+import { todayIso } from '../lib/dates';
 
 export default function Transactions() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -12,7 +13,7 @@ export default function Transactions() {
     amount: '',
     type: 'EXPENSE' as 'INCOME' | 'EXPENSE',
     description: '',
-    date: new Date().toISOString().split('T')[0],
+    date: todayIso(),
     categoryId: '',
   });
   const [error, setError] = useState('');
@@ -34,7 +35,7 @@ export default function Transactions() {
 
   const openCreate = () => {
     setEditTarget(null);
-    setForm({ amount: '', type: 'EXPENSE', description: '', date: new Date().toISOString().split('T')[0], categoryId: '' });
+    setForm({ amount: '', type: 'EXPENSE', description: '', date: todayIso(), categoryId: '' });
     setError('');
     setShowForm(true);
   };
