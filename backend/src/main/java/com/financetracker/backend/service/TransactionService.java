@@ -88,14 +88,28 @@ public class TransactionService {
 
         writer.println("id,date,type,amount,category,description");
         for (Transaction t : transactions) {
-            writer.printf("%d,%s,%s,%s,%s,%s%n",
-                    t.getId(),
-                    t.getDate(),
-                    t.getType(),
-                    t.getAmount(),
-                    t.getCategory() != null ? t.getCategory().getName() : "",
-                    t.getDescription() != null ? t.getDescription().replace(",", ";") : ""
-            );
+            writer.println(String.join(",",
+                    String.valueOf(t.getId()),
+                    String.valueOf(t.getDate()),
+                    String.valueOf(t.getType()),
+                    t.getAmount().toPlainString(),
+                    csvField(t.getCategory() != null ? t.getCategory().getName() : ""),
+                    csvField(t.getDescription() != null ? t.getDescription() : "")));
         }
+    }
+
+    /**
+     * One CSV field (RFC 4180): quoted when it holds a comma, quote or line break, with quotes doubled.
+     * Text starting with = + - @ gets a leading apostrophe so spreadsheets don't run it as a formula.
+     */
+    static String csvField(String value) {
+        String v = value;
+        if (!v.isEmpty() && "=+-@".indexOf(v.charAt(0)) >= 0) {
+            v = "'" + v;
+        }
+        if (v.contains(",") || v.contains("\"") || v.contains("\n") || v.contains("\r")) {
+            v = "\"" + v.replace("\"", "\"\"") + "\"";
+        }
+        return v;
     }
 }

@@ -20,3 +20,6 @@ Thumbs.db
 
 # Docker
 *.env
+# Logs
+*.log
+run-log.txt
